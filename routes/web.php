@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,4 +14,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::controller(PaymentController::class)->middleware(['auth', 'verified'])->group(function () {
+    Route::post('/deposit', 'deposit')->name('deposit');
+    Route::post('/withdraw', 'withdraw')->name('withdraw');
+});
+
+require __DIR__ . '/auth.php';

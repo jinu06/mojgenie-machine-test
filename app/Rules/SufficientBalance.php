@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Rules;
+
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
+
+class SufficientBalance implements ValidationRule
+{
+    /**
+     * Run the validation rule.
+     *
+     * @param  \Closure(string, ?string=): \Illuminate\Translation\PotentiallyTranslatedString  $fail
+     */
+    public function validate(string $attribute, mixed $value, Closure $fail): void
+    {
+        // Fail if the requested amount is GREATER than the user's balance
+        if ($value > auth()->user()->balance) {
+            $fail('The :attribute exceeds your current balance.');
+        }
+    }
+}

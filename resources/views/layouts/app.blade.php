@@ -48,5 +48,6 @@
         }
     });
 </script>
+<script src="{{ asset('assets/forms.js') }}"></script>
 
 </html>

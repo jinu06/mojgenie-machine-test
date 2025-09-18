@@ -5,79 +5,13 @@
 
     <div class="py-12">
 
-        <div id="home-tab" class="tabs">
+        @include('tabs.home')
 
-            <div class="w-full lg:w-1/2 mx-auto">
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                    <!-- Header with Welcome Message -->
-                    <div class="bg-blue-50 px-6 py-4 border-b border-gray-200">
-                        <h2 class="text-xl font-semibold text-gray-700">
-                            Welcome {{ auth()->user()->name }}!
-                        </h2>
-                    </div>
+        <x-money-form type="deposit" route="{{ route('deposit') }}" />
 
-                    <!-- Card Content -->
-                    <div class="p-6">
-                        <!-- Email Section -->
-                        <div class="mb-4 border-b border-gray-200">
-                            <label class="block text-sm font-medium text-gray-600 mb-1">Email</label>
-                            <p class="text-gray-800 font-medium">{{ auth()->user()->email }}</p>
-                        </div>
+        <x-money-form type="withdraw" route="{{ route('withdraw') }}" />
 
-                        <!-- Balance Section -->
-                        <div>
-                            <label class="block text-sm font-medium text-gray-600 mb-1">Account Balance</label>
-                            <p class="text-2xl font-bold text-green-600">INR:
-                                <span class="user-balance">
-                                    {{ number_format(auth()->user()->balance, 2) }}
-                                </span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="deposit-tab" class="tabs hidden">
-
-            <div class="w-full lg:w-1/2 mx-auto">
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                    <!-- Header with Welcome Message -->
-                    <div class="bg-blue-50 px-6 py-4 border-b border-gray-200">
-                        <h2 class="text-xl font-semibold text-gray-600">
-                            Deposit Money
-                        </h2>
-                    </div>
-
-                    <!-- Card Content -->
-
-                    <form action="" method="post">
-
-                        <div class="p-6">
-                            <!-- Email Section -->
-                            <div>
-                                <x-input-label for="deposit-amount" :value="__('Amount')" />
-                                <x-text-input id="name" class="block mt-1 w-full" type="number" name="amount"
-                                    min="1" />
-                            </div>
-
-                            <div class="mt-4">
-                                <x-primary-button
-                                    class="w-full text-center flex items-center justify-center !bg-blue-700 !px-10"
-                                    type="submit">
-                                    {{ __('Deposit') }}
-
-                                </x-primary-button>
-                            </div>
-
-                            <!-- Balance Section -->
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <div id="withdraw-tab" class="tabs hidden">
+        {{-- <div id="withdraw-tab" class="tabs hidden">
 
             <div class="w-full lg:w-1/2 mx-auto">
                 <div class="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -89,25 +23,32 @@
                     </div>
 
                     <!-- Card Content -->
-                    <div class="p-6">
-                        <!-- Email Section -->
-                        <div class="mb-4 border-b border-gray-200">
-                            <label class="block text-sm font-medium text-gray-600 mb-1">Email</label>
-                            <p class="text-gray-800 font-medium">{{ auth()->user()->email }}</p>
-                        </div>
+                    <form action="{{ route('withdraw') }}" method="post" onsubmit="submitForm(this)">
 
-                        <!-- Balance Section -->
-                        <div>
-                            <label class="block text-sm font-medium text-gray-600 mb-1">Account Balance</label>
-                            <p class="text-2xl font-bold text-green-600">INR:
-                                <span class="user-balance">
-                                    {{ number_format(auth()->user()->balance, 2) }}
-                                </span>
-                            </p>
+                        <div class="p-6">
+                            <!-- Email Section -->
+                            <div>
+                                <x-input-label for="withdraw-amount" :value="__('Amount')" />
+                                <x-text-input id="withdraw-amount" class="block mt-1 w-full" type="number"
+                                    name="amount" min="1" />
+                            </div>
+
+                            <span class="text-red-400 text-sm error-msg"></span>
+
+                            <div class="mt-4">
+                                <x-primary-button
+                                    class="w-full text-center flex items-center justify-center !bg-blue-700 !px-10"
+                                    type="submit">
+                                    {{ __('Withdraw') }}
+
+                                </x-primary-button>
+                            </div>
+
+                            <!-- Balance Section -->
                         </div>
-                    </div>
+                    </form>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 </x-app-layout>
