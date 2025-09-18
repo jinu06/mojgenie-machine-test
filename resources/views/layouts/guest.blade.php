@@ -17,7 +17,7 @@
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
             <div>
-                <h2 class="text-2xl text-bold-2xl fill-current text-gray-700">
+                <h2 class="text-4xl font-bold fill-current text-gray-700">
                     {{ config('app.name')}}
                 </h2>
 
