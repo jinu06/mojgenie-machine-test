@@ -41,4 +41,12 @@
 
 <script src="{{ asset('assets/tabs.js') }}"></script>
 
+<script>
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+</script>
+
 </html>
