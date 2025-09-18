@@ -29,6 +29,9 @@ const submitForm = async (form) => {
         $btn.prop("disabled", false).removeClass(
             "opacity-50 cursor-not-allowed"
         ); // Enable Button
+
+        // refresh the datatable
+        $("#statements-table").DataTable().ajax.reload(null, false); // false = keep current page
     }
 };
 
