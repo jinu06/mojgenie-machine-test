@@ -1,37 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex border-b border-gray-200">
-            <button
-                class="tab-button flex-1 p-2 text-center font-medium text-blue-600 bg-blue-50 border-b-2 border-blue-600 focus:outline-none"
-                data-tab="home">
-                Home
-            </button>
-            <button
-                class="tab-button flex-1  p-2 text-center font-medium text-gray-600 hover:text-blue-600 hover:bg-gray-50 focus:outline-none"
-                data-tab="deposit">
-                Deposit
-            </button>
-            <button
-                class="tab-button flex-1 p-2 text-center font-medium text-gray-600 hover:text-blue-600 hover:bg-gray-50 focus:outline-none"
-                data-tab="withdraw">
-                Withdraw
-            </button>
-            <button
-                class="tab-button flex-1 p-2 text-center font-medium text-gray-600 hover:text-blue-600 hover:bg-gray-50 focus:outline-none"
-                data-tab="transfer">
-                Transfer
-            </button>
-            <button
-                class="tab-button flex-1 p-2 text-center font-medium text-gray-600 hover:text-blue-600 hover:bg-gray-50 focus:outline-none"
-                data-tab="statement">
-                Statement
-            </button>
-            <button
-                class="tab-button flex-1 p-2 text-center font-medium text-red-600 hover:text-red-700 hover:bg-red-50 focus:outline-none"
-                data-tab="logout">
-                Logout
-            </button>
-        </div>
+        <x-nav-buttons />
     </x-slot>
 
     <div class="py-12">
@@ -69,7 +38,7 @@
             </div>
         </div>
 
-          <div id="deposit-tab" class="tabs hidden">
+        <div id="deposit-tab" class="tabs hidden">
 
             <div class="w-full lg:w-1/2 mx-auto">
                 <div class="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -81,35 +50,41 @@
                     </div>
 
                     <!-- Card Content -->
-                    <div class="p-6">
-                        <!-- Email Section -->
-                        <div class="mb-4 border-b border-gray-200">
-                            <label class="block text-sm font-medium text-gray-600 mb-1">Email</label>
-                            <p class="text-gray-800 font-medium">{{ auth()->user()->email }}</p>
-                        </div>
 
-                        <!-- Balance Section -->
-                        <div>
-                            <label class="block text-sm font-medium text-gray-600 mb-1">Account Balance</label>
-                            <p class="text-2xl font-bold text-green-600">INR:
-                                <span class="user-balance">
-                                    {{ number_format(auth()->user()->balance, 2) }}
-                                </span>
-                            </p>
+                    <form action="" method="post">
+
+                        <div class="p-6">
+                            <!-- Email Section -->
+                            <div>
+                                <x-input-label for="deposit-amount" :value="__('Amount')" />
+                                <x-text-input id="name" class="block mt-1 w-full" type="number" name="amount"
+                                    min="1" />
+                            </div>
+
+                            <div class="mt-4">
+                                <x-primary-button
+                                    class="w-full text-center flex items-center justify-center !bg-blue-700 !px-10"
+                                    type="submit">
+                                    {{ __('Deposit') }}
+
+                                </x-primary-button>
+                            </div>
+
+                            <!-- Balance Section -->
                         </div>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
 
-          <div id="withdraw-tab" class="tabs hidden">
+        <div id="withdraw-tab" class="tabs hidden">
 
             <div class="w-full lg:w-1/2 mx-auto">
                 <div class="bg-white rounded-lg shadow-lg overflow-hidden">
                     <!-- Header with Welcome Message -->
                     <div class="bg-blue-50 px-6 py-4 border-b border-gray-200">
-                        <h2 class="text-xl font-semibold text-gray-800">
-                            Welcome {{ auth()->user()->name }}!
+                        <h2 class="text-xl font-semibold text-gray-600">
+                            Withdraw Money
                         </h2>
                     </div>
 
