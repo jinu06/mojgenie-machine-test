@@ -11,6 +11,8 @@
 
         <x-money-form type="withdraw" route="{{ route('withdraw') }}" />
 
+        <x-money-form type="transfer" route="{{ route('transfer') }}" />
+
         {{-- <div id="withdraw-tab" class="tabs hidden">
 
             <div class="w-full lg:w-1/2 mx-auto">

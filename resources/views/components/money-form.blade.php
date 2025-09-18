@@ -15,13 +15,20 @@
 
                   <div class="p-6">
                       <!-- Email Section -->
+                      @if ($type == 'transfer')
+                          <div class="mb-3">
+                              <x-input-label for="email" :value="__('Email')" />
+                              <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" />
+                          </div>
+                      @endif
+
                       <div>
                           <x-input-label for="{{ $type }}-amount" :value="__('Amount')" />
                           <x-text-input id="{{ $type }}-amount" class="block mt-1 w-full" type="number"
                               name="amount" min="1" />
                       </div>
 
-                      <span class="text-red-400 text-sm error-msg"></span>
+                      <span class="text-red-600 text-sm error-msg"></span>
                       <div class="text-green-700 text-sm mt-2 hidden" id="success-msg">
                           Transaction completed your Available balance
                           is : INR <span id="balance"></span>
@@ -36,7 +43,6 @@
                           </x-primary-button>
                       </div>
 
-                      <!-- Balance Section -->
                   </div>
               </form>
           </div>

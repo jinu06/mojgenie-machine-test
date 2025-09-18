@@ -17,6 +17,7 @@ Route::middleware('auth')->group(function () {
 Route::controller(PaymentController::class)->middleware(['auth', 'verified'])->group(function () {
     Route::post('/deposit', 'deposit')->name('deposit');
     Route::post('/withdraw', 'withdraw')->name('withdraw');
+    Route::post('/transfer', 'transfer')->name('transfer');
 });
 
 require __DIR__ . '/auth.php';
