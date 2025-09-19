@@ -7,55 +7,64 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+## Installation
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. Clone the repository and set up the environment file:
+   -> Copy .env.example and rename it to .env
+2. Run the following commands:
+   -> Composer Install
+   -> php artisan key:generate
+   -> php artisan storage:link
+   -> npm install && npm run dev
+3. Configure your database settings in the .env file, then run:
+   -> php artisan migrate --seed (seed will insert the dummy users using faker)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+4. Start your Laravel application (local environment):
+   -> php artisan serve
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Used Features
 
-## Learning Laravel
+Back-end (Laravel)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+    -> Traits – Used for Json Response
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+    -> Eloquent ORM Relationships – Define relationships such as hasMany, belongsTo, etc.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+    -> Database Migrations – Version-controlled database schema management.
 
-## Laravel Sponsors
+    -> Request Classes for each post request
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+    -> Attribute Casts 
 
-### Premium Partners
+    -> Laravel Components
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+    -> Service Class
 
-## Contributing
+    -> Laravel Logger
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Front-end
 
-## Code of Conduct
+    -> Laravel Blade Engine (HTML)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    -> Tailwind Css and Font Awesome Icons
 
-## Security Vulnerabilities
+    -> Jquery, ajax and Jquery Datatable
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## License
+## Routes Overview
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. /login (A POST endpoint used to Login)
+
+2. /logout (A Post endpoint used to logout)
+
+3. /register (A Post endpoint used to Register)
+
+4. /deposit (A Post endpoint used to deposit user balance, protected with auth)
+
+5. /withdraw (A Post endpoint used to withdraw user balance, protected with auth)
+
+6. /transfer (A Post endpoint used to transfer to existing users, protected with auth)
+
+4. /statments (A Get endpoint used to get the authenticated user statements, protected with auth)
+
+
